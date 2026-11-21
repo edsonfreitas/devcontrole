@@ -1,19 +1,13 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from "@prisma/client";
 
-let prisma: PrismaClient;
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
-if(process.env.NODE_ENV === 'production') {
-    prisma = new PrismaClient();
-} else {
-   const globalWithPrisma = global as typeof globalThis & {
-        prisma: PrismaClient;
-   }
+const prismaClient = globalForPrisma.prisma ?? new PrismaClient();
 
-   if(!globalWithPrisma.prisma) {
-        globalWithPrisma.prisma = new PrismaClient();
-   }
-
-   prisma = globalWithPrisma.prisma;
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prismaClient;
 }
 
-export default prisma ;
+export default prismaClient;

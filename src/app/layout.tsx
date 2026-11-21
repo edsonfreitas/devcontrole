@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/src/components/header";
-import { AuthProvider } from "@/src/providers/auth";
+import { Header } from "@/components/header";
+import { AuthProvider } from "@/providers/auth";
 
 const inter = Inter({
   variable: "--font-inter",
