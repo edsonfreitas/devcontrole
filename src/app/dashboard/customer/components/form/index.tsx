@@ -53,15 +53,15 @@ export function NewCustomerForm({ userId }: { userId: string }) {
 
   //Created Customer
   async function handleRegisterCustomer(data: FormData) {
-      await api.post("/api/customer", {
+    await api.post("/api/customer", {
       name: data.name,
       phone: data.phone,
       email: data.email,
       address: data.address,
-      useid: userId,
+      userId: userId,
     });
 
-    router.replace("/dashboard/customer")
+    router.replace("/dashboard/customer");
   }
   return (
     <form

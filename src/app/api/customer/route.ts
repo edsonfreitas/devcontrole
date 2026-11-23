@@ -22,7 +22,7 @@ export async function POST(request: Request) {
         phone,
         email,
         address: address ? address : "",
-        userId
+        userId: userId
       }
     })
 
