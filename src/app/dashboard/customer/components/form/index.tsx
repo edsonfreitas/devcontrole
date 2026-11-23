@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/input";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
+
 //Schema de validação zod
 const schema = z.object({
   name: z.string().min(1, "O campo nome é obrigatório"),
@@ -60,7 +61,7 @@ export function NewCustomerForm({ userId }: { userId: string }) {
       address: data.address,
       userId: userId,
     });
-
+    router.refresh();
     router.replace("/dashboard/customer");
   }
   return (
@@ -84,7 +85,7 @@ export function NewCustomerForm({ userId }: { userId: string }) {
           <Input
             type="text"
             name="phone"
-            placeholder="Exemplo(DD)xxxxx-xxxx"
+            placeholder="(DD)-xxxxx-xxxx"
             error={errors.phone?.message}
             register={register}
           />
