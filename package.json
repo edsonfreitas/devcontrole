@@ -13,6 +13,7 @@
     "@hookform/resolvers": "^7.0.8",
     "@prisma/client": "6.19",
     "@prisma/extension-accelerate": "^3.0.1",
+    "axios": "^1.21.1",
     "dotenv": "^17.4.2",
     "next": "16.2.3",
     "next-auth": "^4.24.15",

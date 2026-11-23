@@ -1,10 +1,11 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { email, z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/input";
-
+import { useRouter } from "next/navigation";
+import { api } from "@/lib/api";
 //Schema de validação zod
 const schema = z.object({
   name: z.string().min(1, "O campo nome é obrigatório"),
@@ -39,7 +40,7 @@ const schema = z.object({
 //Types
 type FormData = z.infer<typeof schema>;
 
-export function NewCustomerForm() {
+export function NewCustomerForm({ userId }: { userId: string }) {
   const {
     register,
     handleSubmit,
@@ -47,9 +48,20 @@ export function NewCustomerForm() {
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+  //navegando no client
+  const router = useRouter();
 
-  function handleRegisterCustomer(data: FormData) {
-    console.log(data);
+  //Created Customer
+  async function handleRegisterCustomer(data: FormData) {
+      await api.post("/api/customer", {
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      address: data.address,
+      useid: userId,
+    });
+
+    router.replace("/dashboard/customer")
   }
   return (
     <form
