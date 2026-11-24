@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { FiSearch, FiX } from "react-icons/fi";
+import { FormTicket } from "./components/FormTicket"
 
 const schema = z.object({
   email: z
@@ -45,10 +46,15 @@ export default function OpenTicket() {
         {customer ? (
           <div className="bg-slate-200 py-6 px-4 rounded border-2 flex items-center justify-between">
             <p className="text-lg">
-              <strong>Cliente selecionado:
-              </strong>{customer.name}
+              <strong>Cliente selecionado:</strong>
+              {customer.name}
             </p>
-            <button className="h-11 px-2 flex items-center justify-center rounded" onClick={handleClearCustomer}><FiX size={30} color="#ff2929"/></button>
+            <button
+              className="h-11 px-2 flex items-center justify-center rounded"
+              onClick={handleClearCustomer}
+            >
+              <FiX size={30} color="#ff2929" />
+            </button>
           </div>
         ) : (
           <form className="bg-slate-200 py-6 px-2 rounded border-2">
@@ -67,6 +73,8 @@ export default function OpenTicket() {
             </div>
           </form>
         )}
+
+        {customer !== null && <FormTicket />}
       </main>
     </div>
   );
