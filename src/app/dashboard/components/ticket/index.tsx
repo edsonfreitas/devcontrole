@@ -1,9 +1,12 @@
 "use client";
+import { useContext } from "react";
 import { FiCheckSquare, FiFile } from "react-icons/fi";
 import { TicketProps } from "@/utils/ticket.type";
 import { CustomerProps } from "@/utils/customer.type";
 import { api } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { ModalContext } from "@/providers/modal";
+
 interface TicketItemProps {
   ticket: TicketProps;
   customer: CustomerProps | null;
@@ -11,6 +14,8 @@ interface TicketItemProps {
 
 export function TicketItem({ customer, ticket }: TicketItemProps) {
   const router = useRouter();
+  const { handleModalVisible } = useContext(ModalContext);
+
   async function handleChangeStatus() {
     try {
       const response = await api.patch("/api/ticket", {
@@ -21,6 +26,10 @@ export function TicketItem({ customer, ticket }: TicketItemProps) {
     } catch (err) {
       console.log(err);
     }
+  }
+
+  function handleOpenModal() {
+    handleModalVisible();
   }
   return (
     <>
@@ -38,7 +47,7 @@ export function TicketItem({ customer, ticket }: TicketItemProps) {
           <button className="mr-3" onClick={handleChangeStatus}>
             <FiCheckSquare size={24} color="#131313" />
           </button>
-          <button>
+          <button onClick={handleOpenModal}>
             <FiFile size={24} color="#3B82F6" />
           </button>
         </td>
