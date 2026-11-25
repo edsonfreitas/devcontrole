@@ -20,25 +20,61 @@ export async function PATCH(request: Request) {
     },
   });
 
-  if(!findTicket){
-    return NextResponse.json({error: "Failed update ticket"}, {status: 400})
+  if (!findTicket) {
+    return NextResponse.json(
+      { error: "Failed update ticket" },
+      { status: 400 },
+    );
   }
 
   try {
     await prismaClient.ticket.update({
-      where:{
-        id: id as string
+      where: {
+        id: id as string,
       },
-      data:{
-        status: "FECHADO"
-      }
-    })
+      data: {
+        status: "FECHADO",
+      },
+    });
 
-    return NextResponse.json({message: "Chamado atualizado com sucesso!"}, {status: 200})
+    return NextResponse.json(
+      { message: "Chamado atualizado com sucesso!" },
+      { status: 200 },
+    );
   } catch (err) {
-    console.error(err)
+    console.error(err);
     return NextResponse.json(
       { error: "Failed update ticket" },
+      { status: 400 },
+    );
+  }
+}
+
+//Cadastrar New Ticket
+export async function POST(request: Request) {
+  const { customerId, name, description } = await request.json();
+
+  if (!customerId || !name || !description) {
+    return NextResponse.json({ message: "Failed create new ticket" });
+  }
+  try {
+    await prismaClient.ticket.create({
+      data: {
+        name: name,
+        description: description,
+        status: "ABERTO",
+        customerId: customerId,
+      },
+    });
+
+    return NextResponse.json(
+      { message: "Chamado registrado com sucesso!" },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.log("Post new ticket: ", err);
+    return NextResponse.json(
+      { message: "Failed create new ticket" },
       { status: 400 },
     );
   }
